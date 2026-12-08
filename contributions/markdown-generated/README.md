@@ -9,13 +9,13 @@ Organized by year and quarter, these reports track contributions made by **[adia
 
 ## 📊 All-Time Impact Summary
 
-### 🚀 Total Contributions: **3625**
+### 🚀 Total Contributions: **3630**
 
 | Context                    | Detail                                                |
 | :------------------------- | :---------------------------------------------------- |
 | 🏗️ **Unique Repositories** | **53** projects across **21** organizations           |
 | 📅 **Active Since**        | **2019** (8 years tracked)                            |
-| 🤝 **Helped Ship**         | **1531** reviewed or co-authored contributions merged |
+| 🤝 **Helped Ship**         | **1537** reviewed or co-authored contributions merged |
 | ✍️ **Articles Written**    | **50** published articles                             |
 
 ### 🧩 Contribution Distribution
@@ -24,15 +24,15 @@ Organized by year and quarter, these reports track contributions made by **[adia
 | :--------------- | :------------------------------- | :------- | :--------- |
 | Merged PRs       | `■■■■■□□□□□□□□□□□□□□□□□□□□□□□□□` | 600      | 16.6%      |
 | Issues           | `■■■■■□□□□□□□□□□□□□□□□□□□□□□□□□` | 661      | 18.3%      |
-| **Reviewed PRs** | `■■■■■■■■■■■■□□□□□□□□□□□□□□□□□□` | **1414** | **39.1%**  |
-| Co-authored PRs  | `■■■□□□□□□□□□□□□□□□□□□□□□□□□□□□` | 302      | 8.4%       |
-| Collaborations   | `■■■■■□□□□□□□□□□□□□□□□□□□□□□□□□` | 635      | 17.6%      |
+| **Reviewed PRs** | `■■■■■■■■■■■■□□□□□□□□□□□□□□□□□□` | **1425** | **39.4%**  |
+| Co-authored PRs  | `■■■□□□□□□□□□□□□□□□□□□□□□□□□□□□` | 302      | 8.3%       |
+| Collaborations   | `■■■■■□□□□□□□□□□□□□□□□□□□□□□□□□` | 629      | 17.4%      |
 
 ### 🎯 Primary Focus Projects
 
-1. [**mautic/user-documentation**](https://github.com/mautic/user-documentation) (767 contributions)
+1. [**mautic/user-documentation**](https://github.com/mautic/user-documentation) (771 contributions)
 2. [**OpenSource-Communities/guestbook**](https://github.com/OpenSource-Communities/guestbook) (717 contributions)
-3. [**mautic/developer-documentation-new**](https://github.com/mautic/developer-documentation-new) (621 contributions)
+3. [**mautic/developer-documentation-new**](https://github.com/mautic/developer-documentation-new) (622 contributions)
 
 ### 🎭 Collaboration Profile: Community Mentor
 
@@ -104,4 +104,4 @@ Beyond code contributions, this portfolio also reflects active roles in communit
 
 ---
 
-_Report last generated on: 12/7/2026, 9:43:54 AM_
+_Report last generated on: 12/8/2026, 11:53:30 AM_
