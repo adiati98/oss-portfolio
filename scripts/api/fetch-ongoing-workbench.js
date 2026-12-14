@@ -14,6 +14,7 @@ const {
 } = require('../utils/http-helpers');
 const { isCommitByUser } = require('../utils/commit-helpers');
 const { rememberPrText } = require('../services/backport-detection');
+const { needsMilestone } = require('../utils/backport-rules');
 
 /**
  * SHARED AXIOS CONFIGURATION
@@ -345,6 +346,12 @@ const formatTask = async (pr, status, activityCache, failedFetchCache) => {
     mergeableState: activity.mergeableState ?? null,
     baseRef: activity.baseRef ?? null,
     milestone: activity.milestone ?? null,
+    // Decided here because the description is not saved on review rows.
+    needsMilestone: needsMilestone({
+      repo: `${owner}/${repo}`,
+      author: pr.user.login,
+      body: pr.body,
+    }),
     linkedCodePrState: activity.linkedCodePrState ?? null,
   };
 };

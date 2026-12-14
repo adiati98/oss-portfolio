@@ -11,6 +11,7 @@ const {
   isTitleMatchAllowed,
   resolveManualDependencyBackport,
   isStandaloneDocsTask,
+  needsMilestone,
   PROMPTLESS,
 } = require('./backport-rules');
 const {
@@ -475,6 +476,16 @@ function fakePulls(table) {
       isStandaloneDocsTask({ docsAuthor: PROMPTLESS, description: withOwn, sourceRepo: REPO }),
       true
     );
+  });
+
+  await run('N1 · a Mautic docs PR needs a milestone only with a linked code PR', () => {
+    const ask = (body, repo = REPO) => needsMilestone({ repo, author: 'someone', body });
+    assert.equal(ask('Docs for mautic/mautic#17697'), true);
+    assert.equal(ask('Docs for [PR #17697]'), true);
+    assert.equal(ask('Fixes a typo.'), false);
+    assert.equal(ask(null), false);
+    assert.equal(ask(`See [PR #5](https://github.com/${REPO}/pull/5)`), false);
+    assert.equal(ask('Fixes a typo.', 'x/y'), true);
   });
 
   await run('S5 · a Promptless PR reacting to GitHub (no task link) is not standalone', () => {

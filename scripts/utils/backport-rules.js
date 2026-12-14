@@ -5,9 +5,10 @@
  * branch, e.g. the reviewed 7.3 docs PR copied onto 8.0. These rules decide
  * which earlier PR ("the parent") a PR was copied from.
  *
- * Source: adiati98/mautic-docs-prs-tracker, tracker.js at commit db88a3f0
- * ("fix: Show only the code-branch docs PR on the author reminder page").
- * The newest change copied here is the title marker at the start ("docs: [8.0] …").
+ * Source: adiati98/mautic-docs-prs-tracker, tracker.js at commit 623a408
+ * ("Fix: Show approved privacy PRs that are waiting for a reply").
+ * The newest change copied here: a "[PR #123](link)" is not a bare code PR
+ * number (see mentionsOtherRepoPR).
  * The tracker is the source of truth for these
  * rules, and it is used by a team, so it is never changed from here. Only
  * its public file is read. The patterns and functions below are copied as
@@ -46,7 +47,7 @@
  * The tracker commit these rules were copied from. Stored with every cached
  * verdict, so changing it makes the next run check every PR again.
  */
-const TRACKER_RULES_COMMIT = 'db88a3f0';
+const TRACKER_RULES_COMMIT = '623a408';
 
 /** The repos the tracker covers (its REPOS.docs). */
 const TRACKER_REPOS = ['mautic/developer-documentation-new', 'mautic/user-documentation'];
@@ -261,7 +262,8 @@ function mentionsOtherRepoPR(text, sourceRepo) {
     if (repo !== sourceRepo) return true;
   }
   if (/mautic\s+PR\s*#(\d+)/i.test(text)) return true;
-  if (/\[PR\s*#(\d+)\]/i.test(text)) return true;
+  // Only a bare "[PR #123]". With a link after it, the URL says which repo.
+  if (/\[PR\s*#(\d+)\](?!\()/i.test(text)) return true;
   return false;
 }
 
@@ -281,6 +283,18 @@ function isStandaloneDocsTask({ docsAuthor, description, sourceRepo }) {
   if (section === null) return false;
   if (!PROMPTLESS_TASK_TRIGGER_PATTERN.test(section)) return false;
   return !mentionsOtherRepoPR(section, sourceRepo);
+}
+
+/**
+ * In the Mautic docs repos, only a docs PR with a linked code PR needs a
+ * milestone: without one there is no code release to match it to (the
+ * tracker's rule, commit 623a408). Other repos are not affected.
+ */
+function needsMilestone({ repo, author, body }) {
+  if (!isTrackerRepo(repo)) return true;
+  const sourceRepo = String(repo).toLowerCase();
+  if (isStandaloneDocsTask({ docsAuthor: author, description: body, sourceRepo })) return false;
+  return mentionsOtherRepoPR(body || '', sourceRepo);
 }
 
 /** Accepts a plain value or a (possibly async) function, and calls it at most once. */
@@ -431,4 +445,5 @@ module.exports = {
   findBackportParent,
   triggerEventsSection,
   isStandaloneDocsTask,
+  needsMilestone,
 };

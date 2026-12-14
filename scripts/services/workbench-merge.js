@@ -615,7 +615,13 @@ function buildSignals(local, upstream, me, now) {
   // off, rather than silently relocating rows with nothing to show for it.
   signals.mergeBlocked = Boolean(DOCS_WORKFLOW.mergeBlockedReason) && mergeState === 'blocked';
 
-  signals.milestoneMissing = hasPrDetail && tracksMilestones(local?.repo) && !local.milestone;
+  // `needsMilestone` is set by the fetch layer (see backport-rules.js). A
+  // record without it is treated as needing one.
+  signals.milestoneMissing =
+    hasPrDetail &&
+    tracksMilestones(local?.repo) &&
+    !local.milestone &&
+    local.needsMilestone !== false;
 
   return signals;
 }
