@@ -1674,6 +1674,26 @@ function assertMilestone(record, expected) {
   );
 }
 
+// M0. No linked code PR → no code release to match, so no milestone ask.
+run(
+  'M0 · Mautic docs PR with no code PR → no milestone ask, no promotion',
+  {
+    prs: [
+      local({
+        repo: 'mautic/user-documentation',
+        number: 6030,
+        lastActor: ME,
+        author: ME,
+        ...detail({ requestedReviewers: ['escopecz'], needsMilestone: false }),
+      }),
+    ],
+  },
+  ({ records }) => {
+    assertMilestone(records[0], false);
+    assert.equal(records[0].lane, 'waiting');
+  }
+);
+
 // M1. Fires on a listed Mautic repo, as a field — the row's own step is
 // untouched, so the renderer can draw the chip separately.
 run(
