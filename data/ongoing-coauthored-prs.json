@@ -156,6 +156,7 @@
     "mergeableState": "unknown",
     "baseRef": "7.3",
     "milestone": "7.3",
+    "needsMilestone": true,
     "linkedCodePrState": "open",
     "body": "[Open this suggestion in Promptless to view citations and reasoning process](https://app.gopromptless.ai/suggestions/23042c19-daa6-4802-a83f-b29e6b7d0440)\n\nDocuments the new `POST /emails/ID/example/send` endpoint added in mautic/mautic#16308, the API equivalent of the Email builder's \"Send example\" proof action. Covers request body (`recipients`, `contactId`, `tokens`, `noSubjectPrefix`), permissions, the `{ success, sent, errors }` response, and how it differs from the existing send-to-contact and send-to-segment endpoints. Also adds cross-reference anchors to those two sections.\n\n**Trigger Events**\n- [mautic/mautic PR #16308: Send Email Example Api](https://github.com/mautic/mautic/pull/16308)\n\n---\n\n_Tip: Sort by Shortest Review in the [Dashboard](https://app.gopromptless.ai) to find quick wins ⚡_"
   },
@@ -386,6 +387,7 @@
     "mergeableState": "unknown",
     "baseRef": "7.3",
     "milestone": "7.3",
+    "needsMilestone": true,
     "linkedCodePrState": "open",
     "body": "[Open this suggestion in Promptless to view citations and reasoning process](https://app.gopromptless.ai/suggestions/fb6062b1-6b7b-4cc1-99d1-8a085d8323ae)\n\nUpdates Theme documentation to explain that Themes declaring the form feature and including a form style override file don't require html/message.html.twig or html/form.html.twig.\n\n**Trigger Events**\n- [mautic/mautic PR #16257: fix: allow importing style-only form themes](https://github.com/mautic/mautic/pull/16257)\n\n---\n\n_Tip: Use Slack message actions (⋯ menu → Update Docs) to capture doc updates without interrupting conversations 💬_"
   },
@@ -504,6 +506,7 @@
     "mergeableState": "unknown",
     "baseRef": "7.3",
     "milestone": "7.3",
+    "needsMilestone": true,
     "linkedCodePrState": "open",
     "body": "[Open this suggestion in Promptless to view citations and reasoning process](https://app.gopromptless.ai/suggestions/81ea7c12-a962-4ae6-b9f2-942ac7d218e6)\n\nAdds documentation for `MauticJS.setTrackedContact()` and `MauticJS.beforeFirstEventDelivery()` API functions that enable loading contact-specific content via the tracking script.\n\n**Trigger Events**\n- [mautic/mautic PR #16228: Contact filters for focus items delivered via tracking script](https://github.com/mautic/mautic/pull/16228)\n\n---\n\n_Tip: Sort by Shortest Review in the [Dashboard](https://app.gopromptless.ai) to find quick wins ⚡_"
   },
@@ -775,6 +778,7 @@
     "mergeableState": "unknown",
     "baseRef": "7.3",
     "milestone": "7.3",
+    "needsMilestone": true,
     "linkedCodePrState": "open",
     "body": "[Open this suggestion in Promptless to view citations and reasoning process](https://app.gopromptless.ai/suggestions/cb9d8a7e-fffe-4185-a670-157aa1701b0a)\n\nDocuments the reintroduction of PostgreSQL database support in Mautic 7.x (mautic/mautic#15926).\n\n## Changes\n\n**Development setup** (`docs/development-environment/setup.rst`):\n- Added PostgreSQL configuration example alongside MySQL\n- Includes driver, port, and extension requirements\n\n**Database compatibility** (`docs/plugins/database.rst`):\n- New \"Database compatibility\" section with comprehensive guidance\n- Documents supported databases table (MySQL 8.0+, MariaDB 10.6+, PostgreSQL 16+)\n- Case-insensitive string matching helpers (`getILikeExpression`, `getLowerLikeExpression`)\n- Column/alias quoting requirements for `camelCase` identifiers\n- GROUP BY strictness differences between platforms\n- Platform detection methods and best practices\n\n**Testing** (`docs/testing/e2e_test_suite.rst`):\n- Added \"Testing on multiple databases\" section\n- Documents tested database versions (PostgreSQL 16/18, MariaDB 10.11/11.4, MySQL 8.4/9.4)\n- PostgreSQL test environment configuration\n- Database-specific test considerations\n\n## Why this matters for developers\n\n- Developers can now choose PostgreSQL as their database platform\n- Clear guidance on writing database-agnostic queries prevents runtime errors\n- Helper methods in `CommonRepository` abstract platform differences\n- Testing guidance helps ensure Plugins work across all databases\n\n**Source:** [PR #15926](https://github.com/mautic/mautic/pull/15926) - Reintroducing PostgreSQL Database Support in Mautic 7.x"
   },
@@ -863,6 +867,7 @@
     "mergeableState": "behind",
     "baseRef": "5.x",
     "milestone": null,
+    "needsMilestone": false,
     "linkedCodePrState": null,
     "body": "This pull request introduces a new documentation page, \"Navigating and using templates,\" which help developers understand views, platform templates, and organizational standards.\r\n\r\n- where to find\r\n- how to name them\r\n- finding templates"
   },
@@ -1116,6 +1121,7 @@
     "mergeableState": "dirty",
     "baseRef": "4.x",
     "milestone": null,
+    "needsMilestone": false,
     "linkedCodePrState": null,
     "body": "### Add an overview of local.php file based on a mautic 4.4.6 instance\r\n\r\nWe at Leuchtfeuer created this local.php overview as a proposal for the user documentation of mautic 4.\r\nThe impulse to create such an overview for mautic 4 was made by Sven Döring.\r\nSven Döring offered and did already the first proofreading/review. \r\n\r\nThanks a lot for that to Sven Döring.\r\n\r\nSo this PR Version has passed one time proofreading/review, but needs more by the community.\r\n\r\nWe would be glad, if somebody can do the additional review, so that it maybe could be part of the user documentation for mautic 4. \r\n \r\n\r\n"
   }
