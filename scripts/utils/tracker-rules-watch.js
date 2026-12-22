@@ -47,6 +47,7 @@ const WATCHED_DECLARATIONS = [
   'backportReferenceWordPattern',
   'backportReferenceUrlPattern',
   'extractBackportParentNumber',
+  'extractCopyStatementParent',
   'extractFirstBareReference',
   'findBackportParent',
 ];
@@ -57,7 +58,7 @@ const HANDLING_LINE_PATTERN =
 const HANDLING_KEY = 'backport handling (lines inside main)';
 
 /** The tracker commit the baseline was taken from, and its hashes. */
-const BASELINE_COMMIT = '907e582';
+const BASELINE_COMMIT = 'afc1fa2';
 const BASELINE = {
   REPOS: '54908696c137',
   DEPENDABOT_LOGIN: '8f5672884498',
@@ -74,9 +75,10 @@ const BASELINE = {
   backportReferenceWordPattern: 'c9b28a8414d9',
   backportReferenceUrlPattern: 'c4fc07f1a8dc',
   extractBackportParentNumber: '3efca5536afa',
+  extractCopyStatementParent: '4a32c63b9f2e',
   extractFirstBareReference: 'fdf7573b5c27',
-  findBackportParent: '7798576877d9',
-  'backport handling (lines inside main)': '8a327696cdb1',
+  findBackportParent: 'f6f1564bdf9b',
+  'backport handling (lines inside main)': 'c964edde85d8',
 };
 
 /** Trims each line, and drops blank and comment-only lines. */
