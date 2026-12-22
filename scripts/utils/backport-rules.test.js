@@ -8,6 +8,7 @@ const {
   normalizeTitleForBackportMatch,
   backportTitleSuffixBranch,
   findBackportParent,
+  extractCopyStatementParent,
   isTitleMatchAllowed,
   resolveManualDependencyBackport,
   isStandaloneDocsTask,
@@ -145,6 +146,34 @@ function fakePulls(table) {
     assert.equal(parent.number, 973);
     assert.equal(parent.branch, '7.3');
     assert.equal(parent.merged, true);
+  });
+
+  await run('F1b · a copy statement "from #N (A) to the B branch" names the parent', async () => {
+    const body = 'Brings the Focus Item tracking-consent docs from #1135 (7.3) to the `8.0` branch.';
+    assert.deepEqual(extractCopyStatementParent(body, '8.0', REPO), { number: 1135, repo: REPO });
+    assert.deepEqual(
+      extractCopyStatementParent('Cherry-picks the cookie docs from #1165 (7.3) to the 8.0 branch', '8.0', REPO),
+      { number: 1165, repo: REPO }
+    );
+    // Not this PR's branch, or the same branch on both sides: no parent.
+    assert.equal(extractCopyStatementParent(body, '7.4', REPO), null);
+    assert.equal(extractCopyStatementParent('from #5 (8.0) to the 8.0 branch', '8.0', REPO), null);
+    assert.equal(extractCopyStatementParent('', '8.0', REPO), null);
+    // Another repo's number is not read.
+    assert.equal(extractCopyStatementParent('from mautic/mautic#5 (7.3) to the 8.0 branch', '8.0', REPO), null);
+
+    const { getPull } = fakePulls({ 1135: { baseBranch: '7.3', merged: true } });
+    const parent = await findBackportParent({
+      repo: REPO,
+      number: 1200,
+      title: 'docs: Document tracking consent',
+      body,
+      baseBranch: async () => '8.0',
+      createdAt: '2026-11-01T00:00:00Z',
+      getPull,
+    });
+    assert.equal(parent.number, 1135);
+    assert.equal(parent.branch, '7.3');
   });
 
   await run('F2 · a referenced number that is an issue (no PR) is rejected', async () => {

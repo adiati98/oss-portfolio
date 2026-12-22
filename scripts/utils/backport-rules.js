@@ -5,10 +5,10 @@
  * branch, e.g. the reviewed 7.3 docs PR copied onto 8.0. These rules decide
  * which earlier PR ("the parent") a PR was copied from.
  *
- * Source: adiati98/mautic-docs-prs-tracker, tracker.js at commit 623a408
- * ("Fix: Show approved privacy PRs that are waiting for a reply").
- * The newest change copied here: a "[PR #123](link)" is not a bare code PR
- * number (see mentionsOtherRepoPR).
+ * Source: adiati98/mautic-docs-prs-tracker, tracker.js at commit afc1fa2
+ * ("Fix: Detect a docs copy that has its own code PR").
+ * The newest change copied here: a sentence like "from #1135 (7.3) to the
+ * 8.0 branch" names the parent (see extractCopyStatementParent).
  * The tracker is the source of truth for these
  * rules, and it is used by a team, so it is never changed from here. Only
  * its public file is read. The patterns and functions below are copied as
@@ -31,6 +31,12 @@
  *     the tracker's other mode: the parent must be a real PR, on a different
  *     branch than this one (same repo), or simply a real PR (a parent found
  *     in the sister docs repo).
+ *   - findBackportParent reads the branch (a lookup) only when the body has a
+ *     "from #N (A) to B branch" sentence, so other PRs cost nothing extra.
+ *     The tracker's own copy-statement check is copied as is.
+ *   - The tracker's main() also looks for a parent when a PR's branch matches
+ *     its code PR, and then ignores a bare "port". oss-portfolio has no code
+ *     PR data, so it always uses the general rule above.
  *   - extractFirstBareReference strips HTML comments first (see its own
  *     comment) — a real PR's body matched a PR template's own placeholder
  *     example number instead of its real, URL-only parent reference.
@@ -47,7 +53,7 @@
  * The tracker commit these rules were copied from. Stored with every cached
  * verdict, so changing it makes the next run check every PR again.
  */
-const TRACKER_RULES_COMMIT = '623a408';
+const TRACKER_RULES_COMMIT = 'afc1fa2';
 
 /** The repos the tracker covers (its REPOS.docs). */
 const TRACKER_REPOS = ['mautic/developer-documentation-new', 'mautic/user-documentation'];
@@ -208,6 +214,22 @@ function extractBackportParentNumber(text, sourceRepo, includePortAlone = true) 
     if (m) return { number: Number(m[1]), repo: sister };
   }
   return null;
+}
+
+// Promptless opens a copy with one sentence that says it all: "Brings the Focus
+// Item tracking-consent docs from #1135 (7.3) to the `8.0` branch" or
+// "Cherry-picks the Focus Item cookie docs from #1165 (7.3) to the 8.0
+// branch". No fixed verb, so it is read by its shape instead: "from #N (A) to
+// [the] B branch". Only trusted when B is the branch this PR really targets
+// and A is a different one, so a sentence about some other branch pair never
+// names a parent for this PR. Returns { number, repo } or null.
+const COPY_STATEMENT_PATTERN =
+  /\bfrom\s+(?:PR\s*)?(?<![\w/])#(\d+)\s*\(\s*`?([\w.]+)`?\s*\)\s+to\s+(?:the\s+)?`?([\w.]+)`?\s+branch\b/i;
+function extractCopyStatementParent(text, baseBranch, sourceRepo) {
+  if (!text || !baseBranch) return null;
+  const m = text.match(COPY_STATEMENT_PATTERN);
+  if (!m || m[3] !== baseBranch || m[2] === baseBranch) return null;
+  return { number: Number(m[1]), repo: sourceRepo };
 }
 
 // A bare "#NNN" not glued to a repo qualifier — used only where a title's own
@@ -390,7 +412,13 @@ async function findBackportParent({
   };
 
   // Signal 1 — an explicit reference wins outright.
-  const referenced = extractBackportParentNumber(`${title}\n${body || ''}`, repo, allowPortAloneWord);
+  // The branch lookup only happens when the body has a copy statement.
+  const copyStatement = COPY_STATEMENT_PATTERN.test(body || '')
+    ? extractCopyStatementParent(body, await getBase(), repo)
+    : null;
+  const referenced =
+    copyStatement ??
+    extractBackportParentNumber(`${title}\n${body || ''}`, repo, allowPortAloneWord);
   const byReference = await confirm(referenced);
   if (byReference) return byReference;
 
@@ -441,6 +469,7 @@ module.exports = {
   backportTitleSuffixBranch,
   normalizeTitleForBackportMatch,
   extractBackportParentNumber,
+  extractCopyStatementParent,
   isTitleMatchAllowed,
   findBackportParent,
   triggerEventsSection,
