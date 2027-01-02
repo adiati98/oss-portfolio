@@ -82,4 +82,4 @@ _18 milestones across 7 organizations, 2021–2027._
 
 ---
 
-[← Back to Summary](./README.md) | [Active Workbench →](./workbench.md) | _Last updated: January 1, 2027_
+[← Back to Summary](./README.md) | [Active Workbench →](./workbench.md) | _Last updated: January 2, 2027_
